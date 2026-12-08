@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ef">
+  <meta name="description" content="INZELIA3 — trois univers parfumés, imaginés par trois amies. Découvrez nos coffrets de layering à 80 € et leur bijou offert.">
+  <title>INZELIA3 — Le parfum d’un rituel</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #34251f;
+      --muted: #85756e;
+      --paper: #fbf8f5;
+      --line: #e9ded8;
+      --rose: #d7a29c;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    button, a { color: inherit; font: inherit; }
+    a { text-decoration: none; }
+    button { cursor: pointer; }
+
+    .announcement {
+      padding: 10px 20px;
+      background: #44332c;
+      color: #fff9f5;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 76px;
+      padding: 0 7%;
+      border-bottom: 1px solid rgba(84, 61, 50, .1);
+      background: rgba(251, 248, 245, .95);
+      backdrop-filter: blur(12px);
+    }
+    .nav { display: flex; gap: 27px; align-items: center; }
+    .nav a, .cart-button { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .brand { font-family: var(--serif); font-size: 24px; letter-spacing: .28em; }
+    .brand span { color: #bd8179; }
+    .cart-button {
+      justify-self: end;
+      padding: 11px 15px;
+      border: 1px solid var(--line);
+      background: transparent;
+    }
+    .cart-count { color: #b87972; }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 620px;
+      grid-template-columns: 1.03fr .97fr;
+      overflow: hidden;
+      background: #f0e2d9;
+    }
+    .hero-copy { z-index: 1; align-self: center; padding: 70px 8% 80px 15%; }
+    .eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 620px;
+      margin: 24px 0;
+      font: 400 clamp(54px, 7vw, 94px)/.98 var(--serif);
+      letter-spacing: -.055em;
+    }
+    h1 em, .section-heading em { color: #b87972; font-weight: 400; }
+    .hero-copy > p { max-width: 390px; color: #6f5c53; font-size: 14px; line-height: 1.9; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 23px;
+      border: 0;
+      background: var(--ink);
+      color: white;
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #76544a; }
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 520px;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 53% 48%, rgba(255,255,255,.72) 0 15%, transparent 16%),
+        radial-gradient(ellipse at 60% 83%, #c6a292 0 9%, transparent 10%),
+        radial-gradient(ellipse at 25% 80%, #d2b2a1 0 10%, transparent 11%),
+        linear-gradient(135deg, #ead7cc, #d9bfb1);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute;
+      width: 310px;
+      height: 390px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 48% 48% 4px 4px;
+      content: "";
+      transform: rotate(-12deg);
+    }
+    .hero-art::after { width: 250px; height: 330px; transform: rotate(12deg); }
+    .hero-stamp {
+      z-index: 1;
+      display: grid;
+      width: 235px;
+      height: 290px;
+      place-content: center;
+      border: 1px solid rgba(255,255,255,.8);
+      background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(247,237,230,.58));
+      box-shadow: 0 25px 55px rgba(72,49,39,.12);
+      text-align: center;
+      transform: rotate(-5deg);
+    }
+    .hero-stamp strong { font: 28px var(--serif); letter-spacing: .18em; }
+    .hero-stamp small { margin-top: 12px; font-size: 8px; letter-spacing: .2em; }
+    .hero-stamp span { margin-top: 35px; color: #8d6960; font: italic 15px var(--serif); }
+    .scroll-note { position: absolute; right: 7%; bottom: 28px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+
+    .intro { padding: 98px 20px 70px; text-align: center; }
+    .section-heading { margin: 14px 0; font: 400 clamp(37px, 5vw, 59px)/1.08 var(--serif); letter-spacing: -.04em; }
+    .intro p { max-width: 540px; margin: 0 auto; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .collections { padding: 0 7% 110px; }
+    .collection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+    .collection { min-width: 0; }
+    .collection-art {
+      position: relative;
+      display: grid;
+      height: clamp(270px, 34vw, 450px);
+      overflow: hidden;
+      place-items: center;
+    }
+    .collection-art::before {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255,255,255,.6);
+      content: "";
+    }
+    .coco .collection-art { background: radial-gradient(ellipse at 50% 68%, #e8cdb5, transparent 56%), linear-gradient(145deg, #e9e1d7, #cbb8a4); }
+    .jasmin .collection-art { background: radial-gradient(ellipse at 53% 64%, #d1d9d3, transparent 55%), linear-gradient(145deg, #bdd4d1, #789d9b); }
+    .cupcake .collection-art { background: radial-gradient(ellipse at 52% 64%, #f5d6d3, transparent 56%), linear-gradient(145deg, #eed4d1, #cf9a9b); }
+    .product-set { z-index: 1; display: flex; align-items: end; gap: 9px; transform: translateY(10px); }
+    .bottle {
+      position: relative;
+      display: flex;
+      width: clamp(38px, 5.2vw, 66px);
+      height: clamp(106px, 14vw, 174px);
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 12px 12px 5px 5px;
+      background: linear-gradient(110deg, rgba(255,255,255,.83), rgba(255,255,255,.25) 35%, rgba(255,255,255,.7));
+      box-shadow: 8px 14px 22px rgba(68,45,35,.14);
+      color: rgba(71,52,43,.73);
+      font: 8px var(--serif);
+      letter-spacing: .09em;
+      text-align: center;
+      writing-mode: vertical-rl;
+    }
+    .bottle::before { position: absolute; top: -12px; width: 16px; height: 12px; background: #d8c4b4; content: ""; }
+    .bottle:nth-child(2n) { height: clamp(84px, 11vw, 140px); }
+    .box {
+      position: absolute;
+      right: 10%;
+      bottom: 11%;
+      z-index: 2;
+      display: grid;
+      width: 75px;
+      height: 63px;
+      place-content: center;
+      border: 1px solid rgba(255,255,255,.7);
+      background: rgba(255,255,255,.42);
+      color: #5a443a;
+      font: 9px var(--serif);
+      letter-spacing: .14em;
+      text-align: center;
+      box-shadow: 4px 8px 15px rgba(68,45,35,.1);
+      transform: rotate(5deg);
+    }
+    .product-meta { display: flex; justify-content: space-between; gap: 10px; align-items: start; padding: 20px 2px 8px; }
+    .product-meta h3 { margin-bottom: 6px; font: 25px var(--serif); }
+    .product-meta p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .price { padding-top: 4px; white-space: nowrap; font-size: 13px; }
+    .scent-notes { min-height: 39px; color: #806b62; font: italic 13px var(--serif); }
+    .included { padding: 13px 0 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; line-height: 1.9; }
+    .collection .button { width: 100%; }
+    .gift-note { margin-top: 12px; color: #8c6b62; font-size: 10px; letter-spacing: .04em; text-align: center; }
+
+    .ritual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #eee3da;
+    }
+    .ritual-copy { align-self: center; padding: 75px 12% 75px 15%; }
+    .ritual-copy h2 { margin: 20px 0; font: 400 clamp(38px, 5vw, 58px)/1.05 var(--serif); letter-spacing: -.04em; }
+    .ritual-copy p { color: #76635a; font-size: 13px; line-height: 1.9; }
+    .ritual-list { display: flex; flex-direction: column; gap: 15px; margin-top: 27px; color: #614d44; font-size: 11px; }
+    .ritual-list span::before { margin-right: 10px; color: #b87972; content: "✳"; }
+    .jewel-scene {
+      display: grid;
+      min-height: 470px;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 52%, #fff8f1 0 4%, transparent 4.5%), radial-gradient(ellipse at 50% 53%, transparent 0 19%, rgba(255,255,255,.7) 19.5% 20%, transparent 20.5%), linear-gradient(135deg,#d9c3b4,#eee0d5);
+    }
+    .jewel {
+      position: relative;
+      display: grid;
+      width: 116px;
+      height: 116px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(222,198,181,.24));
+      color: #fff;
+      font-size: 31px;
+      filter: drop-shadow(0 10px 18px rgba(71,48,38,.16));
+    }
+    .jewel::after { position: absolute; top: -68px; width: 1px; height: 67px; background: #bd9f7a; content: ""; }
+    .quote { padding: 96px 20px; text-align: center; }
+    .quote blockquote { max-width: 680px; margin: 19px auto; font: 400 clamp(27px, 4vw, 42px)/1.3 var(--serif); }
+    .quote cite { color: var(--muted); font-size: 10px; font-style: normal; letter-spacing: .16em; text-transform: uppercase; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding: 30px 7%; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    footer .brand { color: var(--ink); font-size: 17px; }
+
+    .overlay { position: fixed; z-index: 9; inset: 0; visibility: hidden; background: rgba(38,27,22,.38); opacity: 0; transition: .25s; }
+    .overlay.open { visibility: visible; opacity: 1; }
+    .cart-panel {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      right: 0;
+      display: flex;
+      width: min(440px, 100%);
+      height: 100%;
+      flex-direction: column;
+      padding: 28px;
+      background: var(--paper);
+      box-shadow: -15px 0 45px rgba(42,29,23,.12);
+      transform: translateX(102%);
+      transition: transform .3s ease;
+    }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { margin: 0; font: 29px var(--serif); }
+    .close-cart { border: 0; background: transparent; font-size: 25px; }
+    .cart-items { flex: 1; overflow: auto; }
+    .empty-cart { padding: 50px 5px; color: var(--muted); font: 17px/1.7 var(--serif); text-align: center; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .cart-item strong { font: 18px var(--serif); }
+    .cart-item small { display: block; margin-top: 5px; color: var(--muted); }
+    .cart-item-price { text-align: right; }
+    .quantity { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .quantity button, .remove-item { padding: 2px 7px; border: 1px solid var(--line); background: transparent; }
+    .remove-item { align-self: start; border: 0; color: var(--muted); font-size: 10px; text-decoration: underline; }
+    .cart-foot { padding-top: 19px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 17px; font: 20px var(--serif); }
+    .checkout { width: 100%; }
+    .cart-caption { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: center; }
+    .toast { position: fixed; z-index: 12; right: 24px; bottom: 24px; padding: 14px 20px; background: var(--ink); color: white; font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 760px) {
+      .header { min-height: 66px; padding: 0 5%; }
+      .nav { gap: 14px; }
+      .nav a { font-size: 8px; }
+      .brand { font-size: 19px; }
+      .cart-button { padding: 9px; font-size: 8px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 75px 9% 50px; }
+      .hero-art { min-height: 390px; }
+      .scroll-note { display: none; }
+      .collections { padding: 0 5% 75px; }
+      .collection-grid { grid-template-columns: 1fr; gap: 40px; }
+      .collection-art { height: 400px; }
+      .bottle { width: 59px; height: 155px; }
+      .bottle:nth-child(2n) { height: 125px; }
+      .ritual { grid-template-columns: 1fr; }
+      .ritual-copy { padding: 65px 9%; }
+      .jewel-scene { min-height: 340px; }
+    }
+    @media (max-width: 420px) {
+      .header { grid-template-columns: 1fr auto; }
+      .nav { display: none; }
+      .brand { justify-self: start; }
+      .cart-button { grid-column: 2; grid-row: 1; }
+      .collection-art { height: 320px; }
+      .bottle { width: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Un collier offert dans chaque coffret · Livraison offerte dès 80 €</div>
+  <header class="header">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#collections">Les collections</a>
+      <a href="#rituel">Le rituel</a>
+    </nav>
+    <a class="brand" href="#" aria-label="INZELIA3, accueil">INZELIA<span>3</span></a>
+    <button class="cart-button" id="open-cart" aria-label="Ouvrir le panier">Panier <span class="cart-count" id="cart-count">(0)</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Trois amies, trois signatures</div>
+        <h1>Le parfum<br>de <em>devenir soi.</em></h1>
+        <p>Trois univers. Un rituel à votre image. Découvrez nos coffrets de layering, imaginés avec amour par trois filles qui croient au pouvoir du parfum.</p>
+        <a class="button" href="#collections">Découvrir les coffrets <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Mise en scène des créations INZELIA3">
+        <div class="hero-stamp"><strong>INZELIA<span>3</span></strong><small>PARFUM · RITUEL</small><span>Trois âmes, un rituel</span></div>
+      </div>
+      <div class="scroll-note">L’art du layering · 01 / 03</div>
+    </section>
+
+    <section class="intro" id="collections">
+      <div class="eyebrow">Nos trois histoires parfumées</div>
+      <h2 class="section-heading">Laquelle sera <em>la vôtre ?</em></h2>
+      <p>Chaque coffret réunit les essentiels pour se parfumer en plusieurs gestes — et un collier délicat, choisi dans les couleurs de votre collection.</p>
+    </section>
+
+    <section class="collections" aria-label="Les coffrets INZELIA3">
+      <div class="collection-grid">
+        <article class="collection coco">
+          <div class="collection-art" aria-label="Flacons du coffret Shimmer Coco">
+            <div class="product-set" aria-hidden="true">
+              <span class="bottle">CRÈME</span><span class="bottle">GOMMAGE</span><span class="bottle">BRUME</span>
+              <span class="bottle">GEL DOUCHE</span><span class="bottle">SHAMPOOING</span><span class="bottle">PARFUM</span>
+            </div><span class="box">INZELIA3<br>COFFRET</span>
+          </div>
+          <div class="product-meta"><div><h3>Shimmer Coco</h3><p>Le soleil, en version douceur.</p></div><span class="price">80 €</span></div>
+          <div class="scent-notes">Noix de coco · Vanille · Évasion exotique</div>
+          <div class="included">Crème · Gommage · Brume parfumée<br>Gel douche · Shampooing · Parfum de niche</div>
+          <button class="button add-to-cart" data-id="coco">Ajouter le coffret <span aria-hidden="true">→</span></button>
+          <div class="gift-note">Son collier blanc offert 🤍</div>
+        </article>
+
+        <article class="collection jasmin">
+          <div class="collection-art" aria-label="Flacons du coffret Angel Jasmin">
+            <div class="product-set" aria-hidden="true">
+              <span class="bottle">CRÈME</span><span class="bottle">GOMMAGE</span><span class="bottle">BRUME</span>
+              <span class="bottle">GEL DOUCHE</span><span class="bottle">SHAMPOOING</span><span class="bottle">PARFUM</span>
+            </div><span class="box">INZELIA3<br>COFFRET</span>
+          </div>
+          <div class="product-meta"><div><h3>Angel Jasmin</h3><p>Une caresse florale et lumineuse.</p></div><span class="price">80 €</span></div>
+          <div class="scent-notes">Jasmin · Musc blanc · Peau propre</div>
+          <div class="included">Crème · Gommage · Brume parfumée<br>Gel douche · Shampooing · Parfum de niche</div>
+          <button class="button add-to-cart" data-id="jasmin">Ajouter le coffret <span aria-hidden="true">→</span></button>
+          <div class="gift-note">Son collier bleu offert 💙</div>
+        </article>
+
+        <article class="collection cupcake">
+          <div class="collection-art" aria-label="Flacons du coffret Cupcake">
+            <div class="product-set" aria-hidden="true">
+              <span class="bottle">CRÈME</span><span class="bottle">GOMMAGE</span><span class="bottle">BRUME</span>
+              <span class="bottle">GEL DOUCHE</span><span class="bottle">SHAMPOOING</span><span class="bottle">PARFUM</span>
+            </div><span class="box">INZELIA3<br>COFFRET</span>
+          </div>
+          <div class="product-meta"><div><h3>Cupcake</h3><p>Une gourmandise en rose pastel.</p></div><span class="price">80 €</span></div>
+          <div class="scent-notes">Fraise · Chantilly · Sucre rose pailleté</div>
+          <div class="included">Crème · Gommage · Brume parfumée<br>Gel douche · Shampooing · Parfum de niche</div>
+          <button class="button add-to-cart" data-id="cupcake">Ajouter le coffret <span aria-hidden="true">→</span></button>
+          <div class="gift-note">Son collier rose offert 💗</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ritual" id="rituel">
+      <div class="ritual-copy">
+        <div class="eyebrow">De la tête au cœur</div>
+        <h2>Six gestes.<br><em>Votre signature.</em></h2>
+        <p>Le layering, c’est l’art de faire durer son parfum. Commencez sous la douche, hydratez votre peau, puis laissez la brume et le parfum raconter votre histoire.</p>
+        <div class="ritual-list">
+          <span>Gel douche & shampooing</span>
+          <span>Gommage & crème hydratante</span>
+          <span>Brume parfumée & parfum de niche</span>
+        </div>
+      </div>
+      <div class="jewel-scene" aria-label="Collier offert dans chaque coffret"><div class="jewel" aria-hidden="true">✦</div></div>
+    </section>
+
+    <section class="quote">
+      <div class="eyebrow">Notre histoire, à trois</div>
+      <blockquote>« On a créé INZELIA3 pour que chacune puisse porter un parfum qui lui ressemble. »</blockquote>
+      <cite>Les trois fondatrices · INZELIA3</cite>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#">INZELIA<span>3</span></a>
+    <span>Imaginé à trois, porté par vous.</span>
+    <span>© 2026 INZELIA3 · Tous droits réservés</span>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="Votre panier" aria-hidden="true">
+    <div class="cart-head"><h2>Votre panier</h2><button class="close-cart" id="close-cart" aria-label="Fermer le panier">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">0 €</strong></div>
+      <button class="button checkout" id="checkout">Continuer ma commande <span aria-hidden="true">→</span></button>
+      <p class="cart-caption">Le paiement sécurisé sera bientôt disponible. Les frais de livraison sont offerts dès 80 €.</p>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = {
+      coco: { name: "Shimmer Coco", notes: "Coco · Vanille · Collier blanc offert", price: 80 },
+      jasmin: { name: "Angel Jasmin", notes: "Jasmin · Musc blanc · Collier bleu offert", price: 80 },
+      cupcake: { name: "Cupcake", notes: "Fraise · Chantilly · Collier rose offert", price: 80 }
+    };
+    const cart = new Map();
+    const panel = document.getElementById("cart-panel");
+    const overlay = document.getElementById("overlay");
+    const items = document.getElementById("cart-items");
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+
+    function renderCart() {
+      const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
+      const total = [...cart.entries()].reduce((sum, [id, quantity]) => sum + products[id].price * quantity, 0);
+      document.getElementById("cart-count").textContent = `(${count})`;
+      document.getElementById("cart-total").textContent = `${total} €`;
+      if (!count) {
+        items.innerHTML = '<p class="empty-cart">Votre panier attend son premier rituel parfumé.</p>';
+        return;
+      }
+      items.innerHTML = [...cart.entries()].map(([id, quantity]) => {
+        const product = products[id];
+        return `<div class="cart-item">
+          <div><strong>${product.name}</strong><small>${product.notes}</small>
+            <div class="quantity">
+              <button data-action="decrease" data-id="${id}" aria-label="Retirer un coffret ${product.name}">−</button>
+              <span>${quantity}</span>
+              <button data-action="increase" data-id="${id}" aria-label="Ajouter un coffret ${product.name}">+</button>
+            </div>
+          </div>
+          <div class="cart-item-price">${product.price * quantity} €<br><button class="remove-item" data-action="remove" data-id="${id}">Retirer</button></div>
+        </div>`;
+      }).join("");
+    }
+
+    function setCartOpen(isOpen) {
+      panel.classList.toggle("open", isOpen);
+      overlay.classList.toggle("open", isOpen);
+      panel.setAttribute("aria-hidden", String(!isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+      if (isOpen) document.getElementById("close-cart").focus();
+    }
+
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.id;
+        cart.set(id, (cart.get(id) || 0) + 1);
+        renderCart();
+        showToast(`${products[id].name} ajouté au panier`);
+      });
+    });
+
+    items.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const { action, id } = button.dataset;
+      const quantity = cart.get(id) || 0;
+      if (action === "increase") cart.set(id, quantity + 1);
+      if (action === "decrease") {
+        if (quantity <= 1) cart.delete(id);
+        else cart.set(id, quantity - 1);
+      }
+      if (action === "remove") cart.delete(id);
+      renderCart();
+    });
+
+    document.getElementById("open-cart").addEventListener("click", () => setCartOpen(true));
+    document.getElementById("close-cart").addEventListener("click", () => setCartOpen(false));
+    overlay.addEventListener("click", () => setCartOpen(false));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setCartOpen(false);
+    });
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (cart.size) showToast("Merci ! Le paiement en ligne arrive bientôt.");
+      else showToast("Ajoutez un coffret pour continuer.");
+    });
+    renderCart();
+  </script>
+</body>
+</html>
